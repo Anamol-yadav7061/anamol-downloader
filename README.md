@@ -1,31 +1,32 @@
 # 💎 ANAMOL DOWNLOADER
 
-> **एक ही `download` command — हर ऑपरेटिंग सिस्टम पर।**
+> **One `download` command — on every operating system.**
 >
-> पुराना `install.sh` सिर्फ Termux के लिए था (`$PREFIX`, `pkg`, `termux-*`)।
-> अब इसे पूरी तरह **cross-platform** बना दिया गया है: **Android (Termux), Windows,
-> Linux (Kali / Ubuntu / Fedora / Arch / Alpine), macOS और WSL** — सब पर एक जैसा काम।
+> The original `install.sh` was built only for Termux (`$PREFIX`, `pkg`, `termux-*`).
+> It has now been rebuilt as a **fully cross-platform** tool: **Android (Termux), Windows,
+> Linux (Kali / Ubuntu / Fedora / Arch / Alpine), macOS, and WSL** — the same command
+> works everywhere.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Linux%20%7C%20macOS-purple)
-![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 
 ---
 
-## ✨ क्या-क्या है
+## ✨ Features
 
-| Feature | विवरण |
+| Feature | Description |
 |---|---|
-| 🌍 **Cross-platform** | Termux, Windows, Kali/Linux, macOS, WSL — एक ही Python codebase |
+| 🌍 **Cross-platform** | Termux, Windows, Linux (Kali/Ubuntu/Fedora/Arch/Alpine), macOS, WSL — one Python codebase |
 | 🎥 **MP4** | best / 1080p / 720p / 480p / 360p, H.264 + M4A, MP4 remux |
-| 🎵 **MP3** | 320k / 192k / 128k audio extract |
-| 📁 **FILE** | मूल (original) format बिना बदले |
-| 📊 **Live UI** | Rose-gold → Amethyst gradient ASCII banner, progress bar, speed, ETA, live info panel |
-| 🔁 **Auto-resume** | नेटवर्क गिरे तो रुकता है, internet आते ही resume; retries + fragmented downloads |
-| 🗂️ **History** | पिछले 15 downloads की लिस्ट (`download history`) |
-| 📱 **Termux extras** | wake-lock, storage permission, gallery/media scan (सिर्फ Termux में) |
-| 🪟 **Windows ready** | ANSI colors + UTF-8 console, `install.bat` / `install.ps1`, PATH setup |
-| 🛡️ **Safe fallbacks** | `NO_COLOR`, ASCII-only console, ffmpeg न हो तो भी काम चलता है |
+| 🎵 **MP3** | 320k / 192k / 128k audio extraction |
+| 📁 **FILE** | Download the original format untouched |
+| 📊 **Live UI** | Rose-gold → amethyst gradient ASCII banner, progress bar, speed, ETA, live info panel |
+| 🔁 **Auto-resume** | Pauses when the network drops, resumes automatically when it returns; retries + fragment retries |
+| 🗂️ **History** | Last 15 downloads (`download history`) |
+| 📱 **Termux extras** | Wake lock, storage permission setup, gallery/media scan (Termux only) |
+| 🪟 **Windows ready** | ANSI colors + UTF-8 console, `install.bat` / `install.ps1`, user PATH setup |
+| 🛡️ **Safe fallbacks** | `NO_COLOR`, ASCII-only console, still works if `ffmpeg` is missing |
 
 ---
 
@@ -33,17 +34,17 @@
 
 | OS | Install command | Notes |
 |---|---|---|
-| **Android (Termux)** | `bash install.sh` | `pkg install python ffmpeg nodejs`, `termux-setup-storage` खुद |
+| **Android (Termux)** | `bash install.sh` | `pkg install python ffmpeg nodejs`, `termux-setup-storage` handled automatically |
 | **Kali / Ubuntu / Debian** | `bash install.sh` | `apt-get install python3 python3-pip ffmpeg` |
 | **Fedora / RHEL** | `bash install.sh` | `dnf` |
 | **Arch / Manjaro** | `bash install.sh` | `pacman` |
 | **Alpine** | `bash install.sh` | `apk` |
-| **macOS** | `bash install.sh` | Homebrew (अगर मौजूद हो) |
-| **WSL** | `bash install.sh` | Linux वाला रास्ता |
-| **Windows 10/11** | `install.bat` या `install.ps1` | Python + pip, user PATH में `download` |
-| **कोई भी OS (Python 3.9+)** | `python3 bootstrap.py` | बिना shell script के सीधा Python installer |
+| **macOS** | `bash install.sh` | Homebrew (if available) |
+| **WSL** | `bash install.sh` | Uses the Linux path |
+| **Windows 10/11** | `install.bat` or `install.ps1` | Python + pip, adds `download` to user PATH |
+| **Any OS (Python 3.9+)** | `python3 bootstrap.py` | Pure-Python installer, no shell script needed |
 
-> `bash install.sh` को URL से सीधे भी चला सकते हैं:
+> You can also run `install.sh` directly from the URL:
 > ```bash
 > curl -fsSL https://raw.githubusercontent.com/Anamol-yadav7061/anamol-downloader/main/install.sh | bash
 > ```
@@ -57,49 +58,49 @@
 pkg update -y && pkg install -y curl
 curl -fsSL https://raw.githubusercontent.com/Anamol-yadav7061/anamol-downloader/main/install.sh | bash
 ```
-या repo क्लोन करके:
+Or clone the repository:
 ```bash
 git clone https://github.com/Anamol-yadav7061/anamol-downloader.git
 cd anamol-downloader
 bash install.sh
 ```
-पहली बार storage permission पूछे तो **Allow** कर दें (`termux-setup-storage`)।
+When storage permission is requested the first time, tap **Allow** (`termux-setup-storage`).
 
-### 2️⃣ Kali Linux / Ubuntu / Debian / Archives
+### 2️⃣ Kali Linux / Ubuntu / Debian / Other Linux
 ```bash
 sudo apt update && sudo apt install -y git curl
 curl -fsSL https://raw.githubusercontent.com/Anamol-yadav7061/anamol-downloader/main/install.sh | bash
 ```
-`ffmpeg` चाहिए (MP3 conversion / MP4 remux के लिए) — installer खुद install करेगा।
+`ffmpeg` is required for MP3 conversion and MP4 remuxing — the installer installs it for you.
 
 ### 3️⃣ Windows (CMD / PowerShell)
-PowerShell (Recommended):
+PowerShell (recommended):
 ```powershell
 irm https://raw.githubusercontent.com/Anamol-yadav7061/anamol-downloader/main/install.ps1 | iex
 ```
-या repo डाउनलोड करके:
+Or download the repository and run:
 ```bat
 install.bat
 ```
-अगर Python नहीं है तो `winget install -e --id Python.Python.3.12` चलाएँ (या
-[python.org](https://www.python.org/downloads/) से डाउनलोड करते समय **"Add Python to PATH"** टिक करें)।
-नया terminal खोलने पर `download` command काम करेगी।
+If Python is not installed, run `winget install -e --id Python.Python.3.12`, or download it from
+[python.org](https://www.python.org/downloads/) and make sure to tick **"Add Python to PATH"**.
+Open a new terminal to use the `download` command.
 
 ### 4️⃣ macOS
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Anamol-yadav7061/anamol-downloader/main/install.sh | bash
 ```
 
-### 5️⃣ Universal (कोई भी OS, सिर्फ Python चाहिए)
+### 5️⃣ Universal (any OS, Python only)
 ```bash
 python3 bootstrap.py
 ```
-यह खुद `pip install` करेगा, `download` command बनाएगा और ज़रूरत हो तो PATH में जोड़ देगा।
+It runs `pip install`, creates the `download` command, and adds the bin directory to your PATH if needed.
 
 ### 6️⃣ Manual / Developer install
 ```bash
 python3 -m pip install --upgrade .
-# या editable:
+# or editable:
 python3 -m pip install -e .
 ```
 
@@ -108,49 +109,49 @@ python3 -m pip install -e .
 ## 🎯 Usage
 
 ```bash
-download                    # interactive menu (link paste karein)
-download https://...        # link seedha paste karein
-download history            # pichhle downloads
-download update             # yt-dlp engine update
-download --path             # downloads folder ka exact path
-download --about            # OS / Python / ffmpeg / engine status
-download --help             # madad
+download                    # interactive menu (paste a link)
+download https://...        # download directly from a link
+download history            # show recent downloads
+download update             # update the yt-dlp engine
+download --path             # print the downloads folder path
+download --about            # show OS / Python / ffmpeg / engine status
+download --help             # show help
 ```
 
-Menu में चुनें:
+In the menu, choose:
 ```
 [1] MP4   → best / 1080p / 720p / 480p / 360p
 [2] MP3   → 320k / 192k / 128k
 [3] FILE  → original file
 ```
 
-अन्य options:
-| Option | मतलब |
+Additional options:
+| Option | Description |
 |---|---|
-| `--dir FOLDER` | download custom folder में करें |
-| `--open` | download के बाद folder खोलें |
-| `--no-color` | plain text (लॉग / पुराना terminal) |
-| `--no-anim` | progress animation बंद |
-| `--version` | version बताएँ |
+| `--dir FOLDER` | Download into a custom folder |
+| `--open` | Open the download folder after completion |
+| `--no-color` | Plain text mode |
+| `--no-anim` | Disable progress animation |
+| `--version` | Print version |
 
 ### Environment variables
-| Variable | काम |
+| Variable | Purpose |
 |---|---|
-| `DOWNLOAD_DIR` | Downloads root folder override |
-| `NO_COLOR=1` | रंग बंद |
-| `NO_ANIM=1` | animation बंद |
-| `NO_BANNER=1` | ASCII banner बंद |
-| `FORCE_COLOR=1` | non-TTY में भी रंग |
-| `ANAMOL_BASE_URL` | one-line installer के लिए custom mirror |
+| `DOWNLOAD_DIR` | Override the root downloads folder |
+| `NO_COLOR=1` | Disable colors |
+| `NO_ANIM=1` | Disable animation |
+| `NO_BANNER=1` | Disable the ASCII banner |
+| `FORCE_COLOR=1` | Enable colors even on non-TTY output |
+| `ANAMOL_BASE_URL` | Custom mirror for the one-line installer |
 
-### downloading folder कहाँ जाएगी?
+### Where are files saved?
 ```
 Android Termux : ~/storage/downloads/install/{MP4,MP3,FILES}
 Windows        : C:\Users\<You>\Downloads\install\{MP4,MP3,FILES}
-Linux / Kali   : ~/Downloads/install/{MP4,MP3,FILES}   (XDG_DOWNLOAD_DIR respected)
+Linux / Kali   : ~/Downloads/install/{MP4,MP3,FILES}   (respects XDG_DOWNLOAD_DIR)
 macOS          : ~/Downloads/install/{MP4,MP3,FILES}
 ```
-हर download के साथ `history.txt` उसी `install/` folder में बनता है।
+A `history.txt` log is kept in the same `install/` folder.
 
 ---
 
@@ -158,7 +159,7 @@ macOS          : ~/Downloads/install/{MP4,MP3,FILES}
 
 ```
 anamol-downloader/
-├── bootstrap.py              # Universal Python installer (सभी OS)
+├── bootstrap.py              # Universal Python installer (all OS)
 ├── install.sh                # POSIX installer (Termux / Linux / macOS / WSL)
 ├── install.bat               # Windows CMD installer
 ├── install.ps1               # Windows PowerShell installer
@@ -182,17 +183,17 @@ anamol-downloader/
 
 | Problem | Fix |
 |---|---|
-| `download: command not found` | नया terminal खोलें; या `python3 -m anamol_dl` चलाएँ; PATH में `~/.local/bin` (Unix) / `%APPDATA%\Python\Python3xx\Scripts` (Windows) जोड़ें |
-| `yt-dlp nahi mila` | `download update` या `python3 -m pip install -U 'yt-dlp[default]'` |
-| MP3 / HD merge fail | `ffmpeg` install करें: Termux `pkg install ffmpeg`, Kali/Ubuntu `sudo apt install ffmpeg`, Windows `winget install Gyan.FFmpeg`, macOS `brew install ffmpeg` |
-| Termux में file gallery में न दिखे | Storage permission allow करें: `termux-setup-storage` |
-| Windows में रंग/बॉक्स गड़बड़ | Windows Terminal या PowerShell 7 इस्तेमाल करें; पुराने console के लिए `download --no-color` |
-| Download रुक जाता है | ऐप खुद internet वapis आने पर resume करता है; बीच में रोकें तो वही link + quality दोबारा दें |
+| `download: command not found` | Open a new terminal, or run `python3 -m anamol_dl`; make sure `~/.local/bin` (Unix) or `%APPDATA%\Python\Python3xx\Scripts` (Windows) is on PATH |
+| `yt-dlp not found` | Run `download update` or `python3 -m pip install -U 'yt-dlp[default]'` |
+| MP3 / HD merge fails | Install `ffmpeg`: Termux `pkg install ffmpeg`, Kali/Ubuntu `sudo apt install ffmpeg`, Windows `winget install Gyan.FFmpeg`, macOS `brew install ffmpeg` |
+| Files don't appear in the Termux gallery | Grant storage permission: `termux-setup-storage` |
+| Colors / box characters look wrong on Windows | Use Windows Terminal or PowerShell 7; for older consoles run `download --no-color` |
+| Download stops midway | It automatically resumes when the internet returns; if stopped manually, use the same link and quality to resume |
 
 ### Uninstall
 ```bash
 python3 bootstrap.py --uninstall
-# या
+# or
 python3 -m pip uninstall -y anamol-downloader
 ```
 
@@ -200,13 +201,13 @@ python3 -m pip uninstall -y anamol-downloader
 
 ## 📝 Credits
 
-- मूल Termux `install.sh` (ANAMOL INSTALLER SCRIPT) पर आधारित
+- Based on the original Termux `install.sh` (ANAMOL INSTALLER SCRIPT)
 - Download engine: [yt-dlp](https://github.com/yt-dlp/yt-dlp) (MIT)
 - Media processing: [FFmpeg](https://ffmpeg.org/)
 
 ## 📄 License
 
-[MIT](LICENSE) — freely use, modify aur share kar sakte hain.
+[MIT](LICENSE) — free to use, modify, and share.
 
 ---
 
